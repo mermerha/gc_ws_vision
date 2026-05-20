@@ -1,0 +1,83 @@
+mission_control:
+  tolerance: 0.3
+
+  # 总航点数
+  num_points: 5
+
+  # A区是第几个点 (在此点仅读取颜色)
+  a_point_index: 2
+
+  # 抓球区是第几个点 (在此点执行抓球动作)
+  grab_point_index: 3
+
+  # B区是第几个点 (到达后飞向对应颜色的投球点)
+  b_point_index: 5
+
+  # 默认兜底颜色 (1=Red, 2=Green, 3=Blue) 当A区未能成功读取颜色时使用
+  default_color: 1
+
+  # ---- 航点坐标与独立高度 ----
+  point1_x: 3.2
+  point1_y: 0.0
+  point1_z: 1.2
+
+  point2_x: 3.4
+  point2_y: 3.2
+  point2_z: 1.0  # A点识别与抓球高度，比巡航稍低
+
+  point3_x: 3.0
+  point3_y: 3.2
+  point3_z: 1.2
+
+  point4_x: 2.4
+  point4_y: 3.2
+  point4_z: 1.2
+
+  point5_x: 1.5
+  point5_y: 2.0
+  point5_z: 1.2
+
+  # ---- 三色投球点坐标 ----
+  drop_r_x: 2.0
+  drop_r_y: 3.0
+  drop_r_z: 1.2  # 飞向红区投球点时的巡航高度
+
+  drop_g_x: 2.0
+  drop_g_y: 3.5
+  drop_g_z: 1.2  # 飞向绿区投球点时的巡航高度
+
+  drop_b_x: 2.0
+  drop_b_y: 4.0
+  drop_b_z: 1.2  # 飞向蓝区投球点时的巡航高度
+
+  # 抓球时下降的目标高度 (从巡航高度下降到此高度再抓球)
+  grab_height: 0.8
+
+  # 投球时下降的目标高度
+  drop_height: 0.6
+
+  # ---- 三色降落点坐标 (投球后飞往此处上方再降落) ----
+  land_r_x: 2.0
+  land_r_y: 3.0
+  land_r_z: 1.2
+
+  land_g_x: 2.0
+  land_g_y: 3.5
+  land_g_z: 1.2
+
+  land_b_x: 2.0
+  land_b_y: 4.0
+  land_b_z: 1.2
+
+  # ---- 视觉降落参数 ----
+  # 水平对准容差(m)，偏移小于此值认为对准完成
+  vision_align_tolerance: 0.10
+
+  # 视觉下降最低高度(m)，到达此高度后切换到停桨降落
+  vision_descend_height: 0.30
+
+  # 稳定帧数，对准后需要保持稳定的帧数(10Hz采样，20帧=2秒)
+  vision_stable_frames: 20
+
+  # 视觉目标更新间隔(s)，避免EGO-Planner频繁转向
+  vision_target_update_interval: 0.5

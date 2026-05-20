@@ -1,0 +1,5 @@
+<launch>
+    <node name="claw_service" pkg="claw_control" type="claw_service_node.py" output="screen">
+        <rosparam command="load" file="$(find claw_control)/config/claw_params.yaml" />
+    </node>
+</launch>
